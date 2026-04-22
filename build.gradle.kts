@@ -1,0 +1,49 @@
+plugins {
+    id("java")
+    id("application")
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+application {
+    mainClass.set("com.thatzoegirl.untitledroguelike.Main")
+
+    applicationDefaultJvmArgs = listOf(
+        "--enable-native-access=ALL-UNNAMED",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+        "--add-opens=java.base/java.nio=ALL-UNNAMED"
+    )
+}
+
+group = "com.thatzoegirl"
+version = "0.1-ALPHA"
+
+val lwjglVersion = "3.3.0"
+val lwjglNatives = "natives-linux"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(platform("org.lwjgl:lwjgl-bom:$lwjglVersion"))
+
+    implementation ("org.lwjgl:lwjgl");
+    implementation ("org.lwjgl:lwjgl-glfw");
+    implementation ("org.lwjgl:lwjgl-stb");
+    implementation ("org.lwjgl:lwjgl-opengl");
+    runtimeOnly ("org.lwjgl:lwjgl::$lwjglNatives");
+    runtimeOnly ("org.lwjgl:lwjgl-glfw::$lwjglNatives");
+    runtimeOnly ("org.lwjgl:lwjgl-stb::$lwjglNatives");
+    runtimeOnly ("org.lwjgl:lwjgl-opengl::$lwjglNatives");
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+    options.release.set(17)
+}
