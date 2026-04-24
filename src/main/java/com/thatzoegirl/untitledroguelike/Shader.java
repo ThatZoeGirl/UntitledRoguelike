@@ -1,6 +1,7 @@
 package com.thatzoegirl.untitledroguelike;
 
 import java.io.*;
+import java.util.Objects;
 import java.util.Scanner;
 
 import static org.lwjgl.opengl.GL20C.*;
@@ -13,7 +14,7 @@ public class Shader {
 
     public Shader(String vertexPath, String fragmentPath) {
         // reading
-        try (Scanner vertexReader = new Scanner(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/"+vertexPath))) {
+        try (Scanner vertexReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/" + vertexPath)))) {
             StringBuilder vertexBuilder = new StringBuilder();
             while(vertexReader.hasNextLine()) {
                 vertexBuilder.append(vertexReader.nextLine()).append("\n");
@@ -24,7 +25,7 @@ public class Shader {
             System.out.println(e.getMessage());
         }
 
-        try (Scanner fragmentReader = new Scanner(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/"+fragmentPath))) {
+        try (Scanner fragmentReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/" + fragmentPath)))) {
             StringBuilder fragmentBuilder = new StringBuilder();
             while(fragmentReader.hasNextLine()) {
                 fragmentBuilder.append(fragmentReader.nextLine()).append("\n");
@@ -37,7 +38,7 @@ public class Shader {
 
         // compiling
         int vertex, fragment;
-        int success[] = new int[1];
+        int[] success = new int[1];
         String infoLog;
 
         vertex = glCreateShader(GL_VERTEX_SHADER);

@@ -23,7 +23,7 @@ public class Main {
         long window = glfwCreateWindow(800, 600, "UntitledRoguelike" , NULL, NULL);
         if (window == NULL) {
             glfwTerminate();
-            throw new RuntimeException("Faled to create GLFW window");
+            throw new RuntimeException("Failed to create GLFW window");
         }
         glfwMakeContextCurrent(window);
         GL.createCapabilities(); // GLEW equivalent
@@ -36,7 +36,7 @@ public class Main {
 
         // data
 
-        float verticies[] = {
+        float[] vertices = {
                 // first trangle
                 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // Top right
                 0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // Bottom right
@@ -44,24 +44,24 @@ public class Main {
                 -0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 1.0f // Bottom left
         };
 
-        int indices[] = {
+        int[] indices = {
                 0, 1, 2,
                 1, 2, 3
         };
 
-        int VAO[] = new int[1];
+        int[] VAO = new int[1];
         glGenVertexArrays(VAO);
 
-        int VBO[] = new int[1];
+        int[] VBO = new int[1];
         glGenBuffers(VBO);
 
-        int EBO[] = new int[1];
+        int[] EBO = new int[1];
         glGenBuffers(EBO);
 
         glBindVertexArray(VAO[0]);
 
         glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);
-        glBufferData(GL_ARRAY_BUFFER, verticies, GL_STATIC_DRAW);
+        glBufferData(GL_ARRAY_BUFFER, vertices, GL_STATIC_DRAW);
 
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO[0]);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices, GL_STATIC_DRAW);
