@@ -10,7 +10,7 @@ java {
 }
 
 application {
-    mainClass.set("com.thatzoegirl.untitledroguelike.Main")
+    mainClass.set("io.github.ThatZoeGirl.untitledroguelike.Main")
 
     applicationDefaultJvmArgs = listOf(
         "--enable-native-access=ALL-UNNAMED",
@@ -33,6 +33,7 @@ repositories {
 dependencies {
     implementation(platform("org.lwjgl:lwjgl-bom:$lwjglVersion"))
 
+    implementation("org.joml:joml:1.10.5");
     implementation ("org.lwjgl:lwjgl");
     implementation ("org.lwjgl:lwjgl-glfw");
     implementation ("org.lwjgl:lwjgl-stb");

@@ -1,8 +1,12 @@
-package com.thatzoegirl.untitledroguelike;
+package io.github.ThatZoeGirl.untitledroguelike;
 
-import java.io.*;
+import java.nio.FloatBuffer;
 import java.util.Objects;
 import java.util.Scanner;
+
+import org.joml.*;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.system.MemoryStack;
 
 import static org.lwjgl.opengl.GL20C.*;
 
@@ -14,7 +18,7 @@ public class Shader {
 
     public Shader(String vertexPath, String fragmentPath) {
         // reading
-        try (Scanner vertexReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/" + vertexPath)))) {
+        try (Scanner vertexReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/io/github/ThatZoeGirl/untitledroguelike/shaders/" + vertexPath)))) {
             StringBuilder vertexBuilder = new StringBuilder();
             while(vertexReader.hasNextLine()) {
                 vertexBuilder.append(vertexReader.nextLine()).append("\n");
@@ -25,7 +29,7 @@ public class Shader {
             System.out.println(e.getMessage());
         }
 
-        try (Scanner fragmentReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/com/thatzoegirl/untitledroguelike/shaders/" + fragmentPath)))) {
+        try (Scanner fragmentReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/io/github/ThatZoeGirl/untitledroguelike/shaders/" + fragmentPath)))) {
             StringBuilder fragmentBuilder = new StringBuilder();
             while(fragmentReader.hasNextLine()) {
                 fragmentBuilder.append(fragmentReader.nextLine()).append("\n");
@@ -117,5 +121,12 @@ public class Shader {
 
     public void setFVec4(String name, float x, float y, float z, float w) {
         glUniform4f(glGetUniformLocation(this.ID, name), x, y, z, w);
+    }
+
+    public void setMat4f(String name, Matrix4f matrix) {
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            FloatBuffer buffer = matrix.get(stack.mallocFloat(16));
+            glUniformMatrix4fv(glGetUniformLocation(this.ID, name), false, buffer);
+        }
     }
 }
