@@ -5,7 +5,6 @@ import java.util.Objects;
 import java.util.Scanner;
 
 import org.joml.*;
-import org.lwjgl.BufferUtils;
 import org.lwjgl.system.MemoryStack;
 
 import static org.lwjgl.opengl.GL20C.*;

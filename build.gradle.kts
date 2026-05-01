@@ -38,10 +38,12 @@ dependencies {
     implementation ("org.lwjgl:lwjgl-glfw");
     implementation ("org.lwjgl:lwjgl-stb");
     implementation ("org.lwjgl:lwjgl-opengl");
+    implementation ("org.lwjgl:lwjgl-assimp");
     runtimeOnly ("org.lwjgl:lwjgl::$lwjglNatives");
     runtimeOnly ("org.lwjgl:lwjgl-glfw::$lwjglNatives");
     runtimeOnly ("org.lwjgl:lwjgl-stb::$lwjglNatives");
     runtimeOnly ("org.lwjgl:lwjgl-opengl::$lwjglNatives");
+    implementation ("org.lwjgl:lwjgl-assimp::$lwjglNatives");
 }
 
 tasks.withType<JavaCompile> {
