@@ -20,6 +20,19 @@ application {
     )
 }
 
+tasks.jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes["Main-Class"] = "io.github.ThatZoeGirl.untitledroguelike.Main"
+    }
+
+    from({configurations.runtimeClasspath.get()
+        .filter { it.name.endsWith("jar") }
+        .map { zipTree(it) }
+    })
+}
+
 group = "com.thatzoegirl"
 version = "0.1-ALPHA"
 
@@ -33,17 +46,17 @@ repositories {
 dependencies {
     implementation(platform("org.lwjgl:lwjgl-bom:$lwjglVersion"))
 
-    implementation("org.joml:joml:1.10.5");
-    implementation ("org.lwjgl:lwjgl");
-    implementation ("org.lwjgl:lwjgl-glfw");
-    implementation ("org.lwjgl:lwjgl-stb");
-    implementation ("org.lwjgl:lwjgl-opengl");
-    implementation ("org.lwjgl:lwjgl-assimp");
-    runtimeOnly ("org.lwjgl:lwjgl::$lwjglNatives");
-    runtimeOnly ("org.lwjgl:lwjgl-glfw::$lwjglNatives");
-    runtimeOnly ("org.lwjgl:lwjgl-stb::$lwjglNatives");
-    runtimeOnly ("org.lwjgl:lwjgl-opengl::$lwjglNatives");
-    implementation ("org.lwjgl:lwjgl-assimp::$lwjglNatives");
+    implementation("org.joml:joml:1.10.5")
+    implementation ("org.lwjgl:lwjgl")
+    implementation ("org.lwjgl:lwjgl-glfw")
+    implementation ("org.lwjgl:lwjgl-stb")
+    implementation ("org.lwjgl:lwjgl-opengl")
+    implementation ("org.lwjgl:lwjgl-assimp")
+    runtimeOnly ("org.lwjgl:lwjgl::$lwjglNatives")
+    runtimeOnly ("org.lwjgl:lwjgl-glfw::$lwjglNatives")
+    runtimeOnly ("org.lwjgl:lwjgl-stb::$lwjglNatives")
+    runtimeOnly ("org.lwjgl:lwjgl-opengl::$lwjglNatives")
+    implementation ("org.lwjgl:lwjgl-assimp::$lwjglNatives")
 }
 
 tasks.withType<JavaCompile> {

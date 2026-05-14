@@ -7,7 +7,6 @@ import io.github.ThatZoeGirl.untitledroguelike.ui.*;
 import org.joml.Matrix4f;
 
 import java.util.ArrayList;
-import java.util.function.Consumer;
 
 import static io.github.ThatZoeGirl.untitledroguelike.ui.UI.*;
 import static org.lwjgl.glfw.GLFW.*;
@@ -23,12 +22,12 @@ public class MainMenu {
     public Texture playButtonImage;
     public Texture bannerImage;
 
-    private int bgVAO, bgVBO;
+    private int bgVAO;
 
-    public static ArrayList<Element> menuInteractables = new ArrayList<>();
+    public static ArrayList<Element> menuInteractable = new ArrayList<>();
 
-    private Element banner;
-    private Element playButton;
+    private final Element banner;
+    private final Element playButton;
 
     public MainMenu() {
         bgInit();
@@ -50,7 +49,7 @@ public class MainMenu {
                 .setShader(ElementState.ALL, uiShader.ID)
                 .setTexture(ElementState.ALL, playButtonImage.ID);
 
-        menuInteractables.add(playButton);
+        menuInteractable.add(playButton);
     }
 
     public void render() {
@@ -74,9 +73,7 @@ public class MainMenu {
         double[] xpos = new double[1];
         double[] ypos = new double[1];
         glfwGetCursorPos(Main.window, xpos, ypos);
-        MainMenu.menuInteractables.forEach((Consumer<Element>) interactable -> {
-            interactable.updateHover((float) xpos[0], (float) ypos[0]);
-        });
+        MainMenu.menuInteractable.forEach(interactable -> interactable.updateHover((float) xpos[0], (float) ypos[0]));
     }
 
     public void mouseButtonCallback(long window, int button, int action, int mods) {
@@ -87,9 +84,7 @@ public class MainMenu {
         ClickType type = (button == GLFW_MOUSE_BUTTON_1)? ClickType.LEFT_CLICK : ClickType.RIGHT_CLICK;
         ClickAction act = (action == GLFW_PRESS)? ClickAction.CLICK_PRESS:ClickAction.CLICK_RELEASE;
 
-        MainMenu.menuInteractables.forEach((Consumer<Element>) interactable -> {
-            interactable.updateClick(type, act, (float) xpos[0], (float) ypos[0]);
-        });
+        MainMenu.menuInteractable.forEach(interactable -> interactable.updateClick(type, act, (float) xpos[0], (float) ypos[0]));
     }
 
     public void startGame() {
@@ -106,7 +101,7 @@ public class MainMenu {
         bgImage.SetTexParameteri(GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
         bgVAO = glGenVertexArrays();
-        bgVBO = glGenBuffers();
+        int bgVBO = glGenBuffers();
 
         glBindVertexArray(bgVAO);
         glBindBuffer(GL_ARRAY_BUFFER, bgVBO);

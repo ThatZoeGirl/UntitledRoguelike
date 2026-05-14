@@ -287,34 +287,15 @@ public class Element {
         Matrix4f model = new Matrix4f();
 
         switch (this.anchor) {
-            case TOP_LEFT -> {
-                model.translate(this.dimension.x/2, -this.dimension.y/2, 0.0f);
-            }
-            case TOP_MIDDLE -> {
-                model.translate(0.0f, -this.dimension.y/2, 0.0f);
-            }
-            case TOP_RIGHT -> {
-                model.translate(-this.dimension.x/2, -this.dimension.y/2, 0.0f);
-            }
-
-            case MIDDLE_LEFT -> {
-                model.translate(this.dimension.x/2, 0.0f, 0.0f);
-            }
-            case CENTER -> {
-                model.translate(0.0f, 0.0f, 0.0f);
-            }
-            case MIDDLE_RIGHT -> {
-                model.translate(-this.dimension.x/2, 0.0f, 0.0f);
-            }
-            case BOTTOM_LEFT -> {
-                model.translate(this.dimension.x/2, this.dimension.y/2, 0.0f);
-            }
-            case BOTTOM_MIDDLE -> {
-                model.translate(0.0f, this.dimension.y/2, 0.0f);
-            }
-            case BOTTOM_RIGHT -> {
-                model.translate(-this.dimension.x/2, this.dimension.y/2, 0.0f);
-            }
+            case TOP_LEFT -> model.translate(this.dimension.x/2, -this.dimension.y/2, 0.0f);
+            case TOP_MIDDLE -> model.translate(0.0f, -this.dimension.y/2, 0.0f);
+            case TOP_RIGHT -> model.translate(-this.dimension.x/2, -this.dimension.y/2, 0.0f);
+            case MIDDLE_LEFT -> model.translate(this.dimension.x/2, 0.0f, 0.0f);
+            case CENTER -> model.translate(0.0f, 0.0f, 0.0f);
+            case MIDDLE_RIGHT -> model.translate(-this.dimension.x/2, 0.0f, 0.0f);
+            case BOTTOM_LEFT -> model.translate(this.dimension.x/2, this.dimension.y/2, 0.0f);
+            case BOTTOM_MIDDLE -> model.translate(0.0f, this.dimension.y/2, 0.0f);
+            case BOTTOM_RIGHT -> model.translate(-this.dimension.x/2, this.dimension.y/2, 0.0f);
         }
 
         model.translate(this.position.x, this.position.y, 0.0f);

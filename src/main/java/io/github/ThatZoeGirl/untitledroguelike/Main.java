@@ -4,13 +4,7 @@ import static io.github.ThatZoeGirl.untitledroguelike.ui.UI.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
 
 import io.github.ThatZoeGirl.untitledroguelike.menu.MainMenu;
-import io.github.ThatZoeGirl.untitledroguelike.ui.Element;
-import io.github.ThatZoeGirl.untitledroguelike.ui.UI;
 import org.lwjgl.opengl.GL;
-
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.function.Consumer;
 
 import static org.lwjgl.stb.STBImage.*;
 import static org.lwjgl.glfw.GLFW.*;
@@ -24,8 +18,6 @@ public class Main {
 
     public static float width = 800.0f;
     public static float height = 600.0f;
-
-    public static boolean firstMouse = false;
     public static int lastX = (int)width/2, lastY = (int)height/2;
 
     public static GameState gameState = GameState.LOADING_GAME;
@@ -84,6 +76,7 @@ public class Main {
             // render select
             switch (gameState) {
                 case MAIN_MENU -> mainMenu.render();
+                case LOADING ->  gameState = GameState.LOADING_GAME;
             }
 
             // check and call events && swap buffer
@@ -103,9 +96,8 @@ public class Main {
 
     static void processInput(long window) {
         switch (Main.gameState) {
-            case MAIN_MENU -> {
-                Main.mainMenu.processInput(window);
-            }
+            case MAIN_MENU -> Main.mainMenu.processInput(window);
+            case LOADING -> gameState = GameState.LOADING;
         }
 
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
@@ -116,26 +108,11 @@ public class Main {
     static void mouse_button_callback(long window, int button, int action, int mods) {
         switch (Main.gameState) {
             case MAIN_MENU -> Main.mainMenu.mouseButtonCallback(window, button, action, mods);
+            case LOADING -> gameState = GameState.LOADING;
         }
     }
 
     static void mouse_callback(long window, double xpos, double ypos) {
-//        if (firstMouse) {
-//            lastX = (int)xpos;
-//            lastY = (int)ypos;
-//            firstMouse = false;
-//        }
-//
-//        float xOffset = (int)xpos - lastX;
-//        float yOffset = (int)ypos - lastY;
-//        lastX = (int)xpos;
-//        lastY = (int)ypos;
-//
-//        float sensitivity = 0.05f;
-//        xOffset *= sensitivity;
-//        yOffset *= sensitivity;
-//
-//        camera.Rotate(xOffset, yOffset);
     }
 
     static void scroll_callback(long window, double xOffset, double yOffset) {
@@ -153,16 +130,14 @@ public class Main {
     public static void checkGLError(String tag) {
         int err;
         while ((err = glGetError()) != GL_NO_ERROR) {
-            String errorStr;
-            switch (err) {
-                case GL_INVALID_ENUM: errorStr = "GL_INVALID_ENUM"; break;
-                case GL_INVALID_VALUE: errorStr = "GL_INVALID_VALUE"; break;
-                case GL_INVALID_OPERATION: errorStr = "GL_INVALID_OPERATION"; break;
-                case GL_OUT_OF_MEMORY: errorStr = "GL_OUT_OF_MEMORY"; break;
-                default: errorStr = Integer.toHexString(err);
-            }
+            String errorStr = switch (err) {
+                case GL_INVALID_ENUM -> "GL_INVALID_ENUM";
+                case GL_INVALID_VALUE -> "GL_INVALID_VALUE";
+                case GL_INVALID_OPERATION -> "GL_INVALID_OPERATION";
+                case GL_OUT_OF_MEMORY -> "GL_OUT_OF_MEMORY";
+                default -> Integer.toHexString(err);
+            };
             System.err.println("OpenGL error (" + tag + "): " + errorStr);
-            // Consider throwing exception or breaking
         }
     }
 }

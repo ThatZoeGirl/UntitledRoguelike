@@ -1,5 +1,9 @@
 package io.github.ThatZoeGirl.untitledroguelike;
 
+import org.lwjgl.BufferUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 
@@ -18,7 +22,25 @@ public class Texture {
     public Texture(String path, int internalFormat, int format, int desiredChannels) {
         this.ID = glGenTextures();
 
-        this.data = Objects.requireNonNull(stbi_load(Objects.requireNonNull(Objects.requireNonNull(getClass().getResource("/io/github/ThatZoeGirl/untitledroguelike/textures/" + path)).getPath()), this.width, this.height, this.channels, desiredChannels));
+        try {
+            InputStream stream = getClass()
+                    .getClassLoader()
+                    .getResourceAsStream("io/github/ThatZoeGirl/untitledroguelike/textures/" + path);
+
+            if (stream == null) throw new RuntimeException("Could not load texture: " + path);
+
+            byte[] buffer = stream.readAllBytes();
+            ByteBuffer imgBuffer = BufferUtils.createByteBuffer(buffer.length);
+            imgBuffer.put(buffer);
+            imgBuffer.flip();
+
+            this.data = stbi_load_from_memory(imgBuffer, this.width, this.height, this.channels, desiredChannels);
+
+            if (this.data == null) throw new RuntimeException("Could not load STBI Image: " + path + "; " + stbi_failure_reason());
+        } catch (RuntimeException | IOException e) {
+            throw new RuntimeException(e);
+        }
+
         this.Use();
 
         glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, this.width[0], this.height[0], 0, format, GL_UNSIGNED_BYTE, this.data);
