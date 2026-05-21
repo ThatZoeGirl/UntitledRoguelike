@@ -15,6 +15,10 @@ public class Shader {
 
     public int ID;
 
+    public Shader() {
+        this("vertex.glsl", "fragment.glsl");
+    }
+
     public Shader(String vertexPath, String fragmentPath) {
         // reading
         try (Scanner vertexReader = new Scanner(Objects.requireNonNull(getClass().getResourceAsStream("/io/github/ThatZoeGirl/untitledroguelike/shaders/" + vertexPath)))) {

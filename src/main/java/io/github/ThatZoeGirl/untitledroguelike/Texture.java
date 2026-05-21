@@ -19,6 +19,10 @@ public class Texture {
     private int[] channels = new int[1];
     private ByteBuffer data;
 
+    public Texture() {
+        this("missingtexture.png", GL_RGB, GL_RGB, 3);
+    }
+
     public Texture(String path, int internalFormat, int format, int desiredChannels) {
         this.ID = glGenTextures();
 
